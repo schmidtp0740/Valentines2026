@@ -67,15 +67,6 @@
   padding-top: clamp(56px, 8vw, 72px);
 }
 
-.spotify-embed {
-  position: absolute;
-  bottom: -260px;
-  left: 16px;
-  right: 16px;
-  pointer-events: none;
-  opacity: 0;
-}
-
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -258,9 +249,6 @@ h1 {
     border-radius: 24px;
   }
 
-  .spotify-embed {
-    bottom: -320px;
-  }
 
   h1 {
     font-size: clamp(1.9rem, 7vw, 2.6rem);

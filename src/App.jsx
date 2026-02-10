@@ -153,19 +153,6 @@ function App() {
             <p className="subtext">
               Thats my Pookie!!! Ill see you at 🔥Ember Kitchen🔥 at 5:30 on Feb 15!
             </p>
-            <div className="spotify-embed" aria-hidden="true">
-              <iframe
-                data-testid="embed-iframe"
-                style={{ borderRadius: '12px' }}
-                src="https://open.spotify.com/embed/track/2JPLbjOn0wPCngEot2STUS?utm_source=generator"
-                width="100%"
-                height="152"
-                frameBorder="0"
-                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                loading="lazy"
-                title="Spotify player"
-              ></iframe>
-            </div>
             <div className="celebration-media">
               {celebrationMedia.map((item, index) => {
                 if (item.type === 'tenor') {
