@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Placeholder graphic">
+  <defs>
+    <linearGradient id="g4" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b6f2e3" />
+      <stop offset="100%" stop-color="#ffe4ef" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#g4)" />
+  <rect x="50" y="50" width="300" height="200" rx="30" fill="#ffffff" opacity="0.86" />
+  <text x="200" y="140" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="22" fill="#2e1a24">Celebration</text>
+  <text x="200" y="175" text-anchor="middle" font-family="'Source Sans 3', sans-serif" font-size="14" fill="#6a4b57">Insert gif</text>
+</svg>
