@@ -24,21 +24,6 @@ const celebrationMedia = [
     link: 'https://tenor.com/view/dance-dancing-puppet-nanalan-peepo-gif-9586073',
     searchLink: 'https://tenor.com/search/dance-gifs',
   },
-  {
-    type: 'image',
-    src: '/celebration/placeholder-2.svg',
-    label: 'Swap me with a real gif',
-  },
-  {
-    type: 'image',
-    src: '/celebration/placeholder-3.svg',
-    label: 'Swap me with a real gif',
-  },
-  {
-    type: 'image',
-    src: '/celebration/placeholder-4.svg',
-    label: 'Swap me with a real gif',
-  },
 ];
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
@@ -166,9 +151,22 @@ function App() {
             <p className="eyebrow">She said yes!</p>
             <h1>Let the happy chaos begin 💖</h1>
             <p className="subtext">
-              Drop your favorite gifs and memes into the celebration folder and refresh.
+              Thats my Pookie!!! Ill see you at 🔥Ember Kitchen🔥 at 5:30 on Feb 15!
             </p>
-            <div className="gallery">
+            <div className="spotify-embed" aria-hidden="true">
+              <iframe
+                data-testid="embed-iframe"
+                style={{ borderRadius: '12px' }}
+                src="https://open.spotify.com/embed/track/2JPLbjOn0wPCngEot2STUS?utm_source=generator"
+                width="100%"
+                height="152"
+                frameBorder="0"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                title="Spotify player"
+              ></iframe>
+            </div>
+            <div className="celebration-media">
               {celebrationMedia.map((item, index) => {
                 if (item.type === 'tenor') {
                   return (
@@ -184,7 +182,6 @@ function App() {
                         <span> from </span>
                         <a href={item.searchLink}>{item.searchLabel}</a>
                       </div>
-                      <figcaption>{item.label}</figcaption>
                     </figure>
                   );
                 }
@@ -192,7 +189,6 @@ function App() {
                 return (
                   <figure className="media" key={`img-${index}`}>
                     <img src={item.src} alt="Celebration placeholder" />
-                    <figcaption>{item.label}</figcaption>
                   </figure>
                 );
               })}

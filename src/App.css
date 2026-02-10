@@ -63,6 +63,19 @@
   animation: floatIn 0.8s ease;
 }
 
+.celebration-card {
+  padding-top: clamp(56px, 8vw, 72px);
+}
+
+.spotify-embed {
+  position: absolute;
+  bottom: -260px;
+  left: 16px;
+  right: 16px;
+  pointer-events: none;
+  opacity: 0;
+}
+
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.2em;
@@ -135,13 +148,6 @@ h1 {
   padding-bottom: 40px;
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 18px;
-  margin-top: 24px;
-}
-
 .media {
   margin: 0;
   padding: 14px;
@@ -178,6 +184,25 @@ h1 {
   color: rgba(46, 26, 36, 0.65);
 }
 
+.celebration-media {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.celebration-media .media {
+  padding: 4px;
+  width: 110px;
+}
+
+.celebration-media .media:nth-child(2) {
+  justify-self: end;
+}
+
 @keyframes floatIn {
   from {
     opacity: 0;
@@ -207,11 +232,12 @@ h1 {
   }
 
   .actions {
-    flex-direction: column;
+    flex-wrap: wrap;
   }
 
   .btn {
-    width: 100%;
+    padding: 12px 26px;
+    font-size: 1rem;
   }
 }
 
@@ -228,7 +254,12 @@ h1 {
   .celebration-card {
     width: min(100%, 560px);
     padding: 22px;
+    padding-top: 64px;
     border-radius: 24px;
+  }
+
+  .spotify-embed {
+    bottom: -320px;
   }
 
   h1 {
@@ -239,7 +270,13 @@ h1 {
     font-size: 1rem;
   }
 
-  .gallery {
-    grid-template-columns: 1fr;
+  .celebration-media {
+    position: static;
+    margin: 0 auto 12px;
+    justify-content: center;
+  }
+
+  .celebration-media .media:nth-child(2) {
+    justify-self: center;
   }
 }
