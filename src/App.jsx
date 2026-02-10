@@ -59,12 +59,19 @@ const intersects = (a, b, padding = 0) => {
   );
 };
 
+const distanceToRect = (x, y, rect) => {
+  const dx = Math.max(rect.left - x, 0, x - rect.right);
+  const dy = Math.max(rect.top - y, 0, y - rect.bottom);
+  return Math.hypot(dx, dy);
+};
+
 function App() {
   const [accepted, setAccepted] = useState(false);
   const containerRef = useRef(null);
   const noButtonRef = useRef(null);
   const yesButtonRef = useRef(null);
   const [noPosition, setNoPosition] = useState({ x: 0, y: 0 });
+  const [noEscaped, setNoEscaped] = useState(false);
 
   useEffect(() => {
     if (!accepted) return;
@@ -84,7 +91,9 @@ function App() {
     }
   }, [accepted]);
 
-  const moveNoButton = () => {
+  const moveNoButton = (force = false) => {
+    if (!noEscaped && !force) return;
+
     const container = containerRef.current;
     const noButton = noButtonRef.current;
     if (!container || !noButton) return;
@@ -128,12 +137,26 @@ function App() {
   };
 
   useEffect(() => {
-    moveNoButton();
-
     const handleResize = () => moveNoButton();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [noEscaped]);
+
+  const triggerEscape = () => {
+    if (noEscaped) return;
+    setNoEscaped(true);
+    requestAnimationFrame(() => moveNoButton(true));
+  };
+
+  const handlePointerMove = (event) => {
+    if (noEscaped) return;
+    const noRect = noButtonRef.current?.getBoundingClientRect();
+    if (!noRect) return;
+
+    if (distanceToRect(event.clientX, event.clientY, noRect) < 80) {
+      triggerEscape();
+    }
+  };
 
   const landingContent = useMemo(() => {
     if (accepted) {
@@ -180,7 +203,7 @@ function App() {
     }
 
     return (
-      <section className="invite" ref={containerRef}>
+      <section className="invite" ref={containerRef} onMouseMove={handlePointerMove}>
         <div className="invite-card">
           <p className="eyebrow">a very important question</p>
           <h1>Angela will you be my valentine?</h1>
@@ -193,22 +216,36 @@ function App() {
             >
               Yes
             </button>
+            {!noEscaped && (
+              <button
+                className="btn btn-no btn-no-static"
+                ref={noButtonRef}
+                onMouseEnter={triggerEscape}
+                onFocus={triggerEscape}
+                onTouchStart={triggerEscape}
+                aria-label="No"
+              >
+                No
+              </button>
+            )}
           </div>
         </div>
-        <button
-          className="btn btn-no"
-          ref={noButtonRef}
-          style={{ transform: `translate(${noPosition.x}px, ${noPosition.y}px)` }}
-          onMouseEnter={moveNoButton}
-          onFocus={moveNoButton}
-          onTouchStart={moveNoButton}
-          aria-label="No"
-        >
-          No
-        </button>
+        {noEscaped && (
+          <button
+            className="btn btn-no btn-no-floating"
+            ref={noButtonRef}
+            style={{ transform: `translate(${noPosition.x}px, ${noPosition.y}px)` }}
+            onMouseEnter={() => moveNoButton(true)}
+            onFocus={() => moveNoButton(true)}
+            onTouchStart={() => moveNoButton(true)}
+            aria-label="No"
+          >
+            No
+          </button>
+        )}
       </section>
     );
-  }, [accepted, noPosition.x, noPosition.y]);
+  }, [accepted, noEscaped, noPosition.x, noPosition.y]);
 
   return <main className="app">{landingContent}</main>;
 }
